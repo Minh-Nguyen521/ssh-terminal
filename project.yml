@@ -1,0 +1,33 @@
+name: SSHTerminal
+options:
+  bundleIdPrefix: com.minh
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  SSHTerminal:
+    type: application
+    platform: iOS
+    sources: [SSHTerminal]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.minh.sshterminal
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Ứng dụng cần mạng nội bộ để kết nối SSH tới máy tính."
+        INFOPLIST_KEY_NSBonjourServices: _ssh._tcp
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - package: Citadel
+        product: Citadel
+      - package: SwiftTerm
+        product: SwiftTerm
+packages:
+  Citadel:
+    url: https://github.com/orlandos-nl/Citadel
+    from: 0.7.0
+  SwiftTerm:
+    url: https://github.com/migueldeicaza/SwiftTerm
+    exactVersion: 1.20.0
